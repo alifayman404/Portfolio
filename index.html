@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Alif Ayman Mahin, Mechanical Engineer</title>
 <meta name="description" content="Alif Ayman Mahin, Mechanical Engineering student at Memorial University. Robotics, UAVs, CAD design, and hands-on prototyping.">
 <meta property="og:title" content="Alif Ayman Mahin, Mechanical Engineer">
@@ -19,18 +19,18 @@
   --bg:#020c1b;--bg2:#0a192f;--bg3:#112240;
   --fg:#e6f1ff;--muted:#8892b0;
   --accent:#64ffda;--accent2:#57cbff;
-  --accent-dim:rgba(100,255,218,.10);--glow:rgba(100,255,218,.30);
-  --border:rgba(100,255,218,.18);--border2:rgba(136,146,176,.10);
+  --accent-dim:rgba(var(--accent-rgb),.10);--glow:rgba(var(--accent-rgb),.30);
+  --border:rgba(var(--accent-rgb),.18);--border2:rgba(136,146,176,.10);
   --shadow:0 10px 30px -15px rgba(2,12,27,.9);
   --tr:all .35s cubic-bezier(.25,.8,.25,1);
 }
 .lab-mode{
-  --bg:#000;--bg2:#040d0d;--bg3:#071212;
-  --fg:#b0fff0;--muted:#00ccbb;
-  --accent:#00ffee;--accent2:#00ccff;
-  --border:rgba(0,255,238,.35);--border2:rgba(0,255,238,.10);
-  --glow:rgba(0,255,238,.30);--accent-dim:rgba(0,255,238,.07);
-  background:#000;font-family:'Fira Code','Courier New',monospace;
+  --bg:#010814;--bg2:#03101f;--bg3:#061a30;
+  --fg:#dff4ff;--muted:#6fa8d6;
+  --accent:#4fd1ff;--accent2:#ffb347;
+  --border:rgba(79,209,255,.35);--border2:rgba(79,209,255,.10);
+  --glow:rgba(79,209,255,.30);--accent-dim:rgba(79,209,255,.07);
+  background:#010814;font-family:'Fira Code','Courier New',monospace;
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
@@ -45,7 +45,7 @@ a:hover{color:#7fffd4;}
 @keyframes orbDrift{from{transform:translate(0,0)}to{transform:translate(40px,30px)}}
 .lab-mode .bg-orb{display:none;}
 
-.spotlight{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle 350px at var(--x,50vw) var(--y,50vh),rgba(100,255,218,.07),transparent 70%);transition:background .1s;}
+.spotlight{position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(circle 350px at var(--x,50vw) var(--y,50vh),rgba(var(--accent-rgb),.07),transparent 70%);transition:background .1s;}
 .lab-mode .spotlight{display:none;}
 #gridCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none;display:none;}
 .lab-mode #gridCanvas{display:block;}
@@ -69,10 +69,10 @@ a:hover{color:#7fffd4;}
 .mobile-nav-menu a:hover{color:var(--accent);}
 @media(max-width:900px){.mobile-nav-toggle{display:block;}}
 
-.lab-toggle{position:fixed;bottom:2rem;right:2rem;z-index:1000;background:var(--bg2);border:1px solid var(--accent);color:var(--accent);padding:.6rem 1.1rem;border-radius:30px;font-family:'Fira Code',monospace;font-size:.8rem;cursor:pointer;transition:var(--tr);letter-spacing:.04em;box-shadow:0 4px 14px rgba(100,255,218,.08);}
+.lab-toggle{position:fixed;bottom:2rem;right:2rem;z-index:1000;background:var(--bg2);border:1px solid var(--accent);color:var(--accent);padding:.6rem 1.1rem;border-radius:30px;font-family:'Fira Code',monospace;font-size:.8rem;cursor:pointer;transition:var(--tr);letter-spacing:.04em;box-shadow:0 4px 14px rgba(var(--accent-rgb),.08);}
 .lab-toggle:hover{transform:translateY(-2px);box-shadow:0 8px 24px var(--glow);}
-.lab-mode .lab-toggle{background:rgba(0,255,238,.06);animation:labPulse 2s ease-in-out infinite;}
-@keyframes labPulse{0%,100%{box-shadow:0 0 8px var(--glow)}50%{box-shadow:0 0 24px var(--glow),0 0 48px rgba(0,255,238,.12)}}
+.lab-mode .lab-toggle{background:rgba(79,209,255,.06);animation:labPulse 2s ease-in-out infinite;}
+@keyframes labPulse{0%,100%{box-shadow:0 0 8px var(--glow)}50%{box-shadow:0 0 24px var(--glow),0 0 48px rgba(79,209,255,.12)}}
 
 .section{opacity:0;transform:translateY(36px);transition:opacity .8s cubic-bezier(.25,.8,.25,1),transform .8s cubic-bezier(.25,.8,.25,1);padding:5rem 0 2rem;}
 .section.show{opacity:1;transform:translateY(0);}
@@ -87,7 +87,7 @@ h2 .hl{color:var(--accent);}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:4rem;padding-bottom:3rem;}
 .hero-eyebrow{font-family:'Fira Code',monospace;color:var(--accent);font-size:.88rem;letter-spacing:.08em;margin-bottom:1.5rem;}
 h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);font-weight:700;line-height:1;letter-spacing:.03em;margin-bottom:1.5rem;color:var(--fg);transition:all .5s;}
-.lab-mode h1{color:var(--accent);text-shadow:0 0 30px rgba(0,255,238,.4);}
+.lab-mode h1{color:var(--accent);text-shadow:0 0 30px rgba(79,209,255,.4);}
 .lab-mode h1::after{content:'_';animation:blink 1s step-end infinite;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
 .hero-subtitle{font-size:clamp(.93rem,1.7vw,1.05rem);color:var(--muted);max-width:560px;margin-bottom:2.5rem;line-height:1.85;}
@@ -108,7 +108,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 /* ═══════════════════════════════════════════════════
    BENTO GRID
 ═══════════════════════════════════════════════════ */
-.bento-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:340px 260px;gap:1rem;transition:none;}
+.bento-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(2,300px);gap:1rem;transition:none;}
 .bento-card{position:relative;border-radius:14px;overflow:hidden;cursor:pointer;border:1px solid var(--border2);background:var(--bg2);transition:border-color .4s,box-shadow .4s,transform .4s,grid-column .5s,grid-row .5s;}
 .bento-card:hover,.bento-card.featured{border-color:var(--border);box-shadow:0 16px 48px rgba(0,0,0,.5),0 0 0 1px var(--border);transform:translateY(-3px);}
 /* featured = big left card */
@@ -128,7 +128,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .bento-tag{font-family:'Fira Code',monospace;font-size:.62rem;padding:.15rem .5rem;border-radius:20px;border:1px solid var(--border);color:var(--accent);background:var(--accent-dim);white-space:nowrap;}
 .bento-card::after{content:'';position:absolute;bottom:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:3;transition:width .5s cubic-bezier(.25,.8,.25,1);}
 .bento-card:hover::after,.bento-card.featured::after{width:100%;}
-.bento-open-hint{position:absolute;top:1rem;right:1rem;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(100,255,218,.12);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:.8rem;opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s;}
+.bento-open-hint{position:absolute;top:1rem;right:1rem;z-index:3;width:30px;height:30px;border-radius:50%;background:rgba(var(--accent-rgb),.12);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:.8rem;opacity:0;transform:scale(.7);transition:opacity .3s,transform .3s;}
 .bento-card:hover .bento-open-hint{opacity:1;transform:scale(1);}
 .bento-wide{margin-top:1rem;height:200px;border-radius:14px;}
 .bento-wide .bento-content{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.5rem;}
@@ -144,8 +144,8 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 ═══════════════════════════════════════════════════ */
 /* stronger teal border + deep glow on hover */
 .bento-card:hover{
-  border-color:rgba(100,255,218,.55)!important;
-  box-shadow:0 0 0 1px rgba(100,255,218,.18),0 20px 55px rgba(0,0,0,.65),0 0 35px rgba(100,255,218,.10)!important;
+  border-color:rgba(var(--accent-rgb),.55)!important;
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),.18),0 20px 55px rgba(0,0,0,.65),0 0 35px rgba(var(--accent-rgb),.10)!important;
 }
 /* HUD bar at top of every card */
 .bento-hud-bar{
@@ -214,7 +214,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .proj-modal-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.5rem;}
 .proj-modal-tag{font-family:'Fira Code',monospace;font-size:.68rem;padding:.28rem .7rem;border-radius:4px;border:1px solid var(--border);color:var(--accent);background:var(--accent-dim);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.35rem;}
 .proj-modal-tag::before{content:'⬡';font-size:.5rem;opacity:.6;}
-.proj-modal-tag:hover{background:rgba(100,255,218,.18);border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px var(--glow);}
+.proj-modal-tag:hover{background:rgba(var(--accent-rgb),.18);border-color:var(--accent);transform:translateY(-2px);box-shadow:0 4px 12px var(--glow);}
 .proj-modal-tag.no-link{cursor:default;}
 .proj-modal-tag.no-link:hover{transform:none;box-shadow:none;background:var(--accent-dim);}
 .proj-modal-link{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.4rem;border:1px solid var(--accent);border-radius:7px;color:var(--accent);font-family:'Fira Code',monospace;font-size:.83rem;transition:var(--tr);}
@@ -249,8 +249,8 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .jarvis-wheel-side::before{
   content:'';position:absolute;inset:0;
   background-image:
-    linear-gradient(rgba(100,255,218,.025) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(100,255,218,.025) 1px,transparent 1px);
+    linear-gradient(rgba(var(--accent-rgb),.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(var(--accent-rgb),.025) 1px,transparent 1px);
   background-size:32px 32px;
   pointer-events:none;
 }
@@ -790,7 +790,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .bp-tab{
   font-family:'Fira Code',monospace;font-size:.68rem;letter-spacing:.12em;
   padding:.55rem 1.35rem;
-  border:1px solid rgba(100,255,218,.12);border-bottom:none;
+  border:1px solid rgba(var(--accent-rgb),.12);border-bottom:none;
   color:var(--muted);cursor:pointer;
   background:rgba(2,12,27,.7);
   transition:all .25s;position:relative;top:1px;
@@ -799,7 +799,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .bp-tab:last-child{border-radius:0 6px 0 0;}
 .bp-tab.active{
   color:var(--accent);background:rgba(2,12,27,.95);
-  border-color:rgba(100,255,218,.35);border-bottom:1px solid rgba(2,12,27,.95);
+  border-color:rgba(var(--accent-rgb),.35);border-bottom:1px solid rgba(2,12,27,.95);
   text-shadow:0 0 10px var(--glow);
 }
 .bp-tab:not(.active):hover{color:var(--fg);background:rgba(10,25,47,.7);}
@@ -808,14 +808,14 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .bp-drawing{
   position:relative;
   background:rgba(2,12,27,.97);
-  border:1px solid rgba(100,255,218,.25);
+  border:1px solid rgba(var(--accent-rgb),.25);
   border-radius:0 8px 8px 8px;
   padding:2rem;overflow:hidden;min-height:320px;
   background-image:
-    linear-gradient(rgba(100,255,218,.03) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(100,255,218,.03) 1px,transparent 1px);
+    linear-gradient(rgba(var(--accent-rgb),.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(var(--accent-rgb),.03) 1px,transparent 1px);
   background-size:24px 24px;
-  box-shadow:0 0 40px rgba(100,255,218,.04) inset;
+  box-shadow:0 0 40px rgba(var(--accent-rgb),.04) inset;
 }
 /* corner marks — brighter */
 .bp-drawing::before,.bp-drawing::after{
@@ -833,8 +833,8 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
   display:flex;align-items:center;gap:1.25rem;
   padding:.9rem 1.5rem;
   margin:-2rem -2rem 1.75rem -2rem;
-  border-bottom:1px solid rgba(100,255,218,.2);
-  background:linear-gradient(90deg,rgba(100,255,218,.05),rgba(100,255,218,.01));
+  border-bottom:1px solid rgba(var(--accent-rgb),.2);
+  background:linear-gradient(90deg,rgba(var(--accent-rgb),.05),rgba(var(--accent-rgb),.01));
   position:relative;z-index:1;min-height:70px;
 }
 .bp-letterhead::after{
@@ -845,10 +845,10 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 }
 .bp-letterhead-logo{
   width:48px;height:48px;flex-shrink:0;object-fit:contain;
-  filter:drop-shadow(0 0 6px rgba(100,255,218,.25));opacity:.9;
+  filter:drop-shadow(0 0 6px rgba(var(--accent-rgb),.25));opacity:.9;
 }
 .bp-letterhead-logo.invert{
-  mix-blend-mode:normal;filter:invert(1) drop-shadow(0 0 6px rgba(100,255,218,.25));opacity:.85;
+  mix-blend-mode:normal;filter:invert(1) drop-shadow(0 0 6px rgba(var(--accent-rgb),.25));opacity:.85;
 }
 .bp-letterhead-text{display:flex;flex-direction:column;gap:.25rem;}
 .bp-letterhead-org{
@@ -859,7 +859,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
   font-family:'Fira Code',monospace;font-size:.6rem;
   color:var(--accent);opacity:.6;letter-spacing:.14em;text-transform:uppercase;
 }
-.bp-letterhead-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(100,255,218,.25),transparent);margin-left:.5rem;}
+.bp-letterhead-line{flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--accent-rgb),.25),transparent);margin-left:.5rem;}
 
 /* ── Role line ── */
 .bp-drw-role{
@@ -867,7 +867,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
   color:var(--accent);margin-bottom:1.6rem;
   display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;
 }
-.bp-drw-role::after{content:'';flex:1;height:1px;background:rgba(100,255,218,.2);opacity:.8;max-width:80px;}
+.bp-drw-role::after{content:'';flex:1;height:1px;background:rgba(var(--accent-rgb),.2);opacity:.8;max-width:80px;}
 
 /* ── Bullet list as HUD readout ── */
 .bp-list{display:flex;flex-direction:column;gap:.65rem;list-style:none;padding:0;}
@@ -886,29 +886,29 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .lab-mode .bp-list li{
   font-family:'Fira Code',monospace;font-size:.82rem;
   padding-left:1.5rem;padding-top:.4rem;padding-bottom:.4rem;
-  border-left:1px solid rgba(100,255,218,.08);
+  border-left:1px solid rgba(79,209,255,.08);
   margin-left:.3rem;
 }
 .lab-mode .bp-list li::before{
   content:'›› ';left:.4rem;font-size:.7rem;top:.45rem;opacity:.7;
 }
 .lab-mode .bp-list li:hover{
-  border-left-color:rgba(100,255,218,.3);
+  border-left-color:rgba(79,209,255,.3);
 }
 
 /* ── Badge ── */
 .bp-badge{
   font-family:'Fira Code',monospace;font-size:.58rem;letter-spacing:.1em;
-  color:var(--accent);background:rgba(100,255,218,.07);
-  border:1px solid rgba(100,255,218,.25);padding:.2rem .6rem;
+  color:var(--accent);background:rgba(var(--accent-rgb),.07);
+  border:1px solid rgba(var(--accent-rgb),.25);padding:.2rem .6rem;
   border-radius:3px;white-space:nowrap;
 }
 
 /* ── Title block ── */
 .bp-titleblock{
   position:absolute;bottom:0;right:0;
-  border-top:1px solid rgba(100,255,218,.2);
-  border-left:1px solid rgba(100,255,218,.2);
+  border-top:1px solid rgba(var(--accent-rgb),.2);
+  border-left:1px solid rgba(var(--accent-rgb),.2);
   font-family:'Fira Code',monospace;
   display:grid;grid-template-columns:1fr 1fr;
   min-width:260px;
@@ -916,8 +916,8 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 }
 .bp-tb-cell{
   padding:.3rem .65rem;font-size:.6rem;letter-spacing:.06em;
-  border-right:1px solid rgba(100,255,218,.08);
-  border-bottom:1px solid rgba(100,255,218,.08);
+  border-right:1px solid rgba(var(--accent-rgb),.08);
+  border-bottom:1px solid rgba(var(--accent-rgb),.08);
   color:var(--muted);
 }
 .bp-tb-cell:nth-child(even){border-right:none;}
@@ -949,7 +949,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 
 /* JARVIS / ROVER */
 
-.jarvis-overlay{position:fixed;inset:0;background:#000;color:#00ffee;font-family:'Fira Code',monospace;font-size:1.1rem;display:flex;justify-content:center;align-items:center;z-index:10000;opacity:0;pointer-events:none;transition:opacity .5s;}
+.jarvis-overlay{position:fixed;inset:0;background:#000;color:#4fd1ff;font-family:'Fira Code',monospace;font-size:1.1rem;display:flex;justify-content:center;align-items:center;z-index:10000;opacity:0;pointer-events:none;transition:opacity .5s;}
 .jarvis-overlay.active{opacity:1;pointer-events:auto;}
 .jarvis-overlay-text{text-align:center;white-space:pre-wrap;padding:2rem;line-height:1.8;}
 
@@ -961,7 +961,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .jarvis-mission-log{
   display:none;flex-direction:column;gap:0;
   font-family:'Fira Code',monospace;
-  border:1px solid rgba(100,255,218,.18);
+  border:1px solid rgba(79,209,255,.18);
   border-radius:10px;overflow:hidden;
   background:rgba(2,12,27,.85);
   max-width:640px;
@@ -969,8 +969,8 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .jml-header{
   display:flex;align-items:center;justify-content:space-between;
   padding:.5rem 1rem;
-  background:rgba(100,255,218,.05);
-  border-bottom:1px solid rgba(100,255,218,.15);
+  background:rgba(79,209,255,.05);
+  border-bottom:1px solid rgba(79,209,255,.15);
   font-size:.58rem;letter-spacing:.14em;
 }
 .jml-header-tag{color:var(--accent);opacity:.9;}
@@ -978,11 +978,11 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .jml-row{
   display:flex;align-items:baseline;gap:.75rem;
   padding:.55rem 1rem;
-  border-bottom:1px solid rgba(100,255,218,.06);
+  border-bottom:1px solid rgba(79,209,255,.06);
   transition:background .2s;
 }
 .jml-row:last-child{border-bottom:none;}
-.jml-row:hover{background:rgba(100,255,218,.04);}
+.jml-row:hover{background:rgba(79,209,255,.04);}
 .jml-ts{
   font-size:.58rem;color:var(--muted);opacity:.45;
   white-space:nowrap;flex-shrink:0;letter-spacing:.06em;
@@ -1007,13 +1007,13 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 .lab-mode .contact-links{
   flex-direction:column;align-items:flex-start;
   gap:0;max-width:460px;margin:0 auto;
-  border:1px solid rgba(100,255,218,.18);
+  border:1px solid rgba(79,209,255,.18);
   border-radius:10px;overflow:hidden;
   background:rgba(2,12,27,.85);
   font-family:'Fira Code',monospace;
 }
 .lab-mode .contact-link{
-  width:100%;border:none;border-bottom:1px solid rgba(100,255,218,.08);
+  width:100%;border:none;border-bottom:1px solid rgba(79,209,255,.08);
   border-radius:0;
   background:transparent;
   padding:.7rem 1.1rem;
@@ -1028,13 +1028,66 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
   flex-shrink:0;transition:opacity .18s;
 }
 .lab-mode .contact-link:hover{
-  background:rgba(100,255,218,.05);
+  background:rgba(79,209,255,.05);
   color:var(--accent);padding-left:1.5rem;
 }
 .lab-mode .contact-link:hover::before{opacity:1;}
 .lab-mode .contact-logo{
   filter:invert(1) sepia(1) saturate(3) hue-rotate(130deg);
   opacity:.65;
+}
+.sub-h{margin:2.5rem 0 1rem;font-size:1.2rem;}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;}
+.mini-card{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:1.1rem;transition:var(--tr);}
+.mini-card:hover{border-color:var(--border);transform:translateY(-3px);}
+.mini-card span,.mini-card small{font-family:'Fira Code',monospace;font-size:.65rem;color:var(--accent);}
+.mini-card h4{margin:.3rem 0;}
+.mini-card p{font-size:.85rem;color:var(--muted);margin-bottom:.6rem;}
+.facts{margin-top:1.5rem;font-size:.88rem;color:var(--muted);}
+.facts p{margin-bottom:.4rem;}
+.facts b{color:var(--accent);margin-right:.5rem;}
+.also{margin-top:1rem;font-size:.82rem;color:var(--muted);}
+.bento-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}.jm-card{opacity:1;}}
+/* canvas draws the whole reactor now */
+.lab-mode .arc-reactor{display:none!important;}
+.lab-mode .jarvis-wheel-canvas-wrap #jarvisCanvas{filter:drop-shadow(0 0 22px rgba(80,200,255,.45));}
+
+/* theme: red & gold in normal mode, original teal in JARVIS mode */
+:root{--accent-rgb:100,255,218;}
+body:not(.lab-mode){
+  --accent-rgb:255,196,72;
+  --bg:#110507;--bg2:#1d090d;--bg3:#2b0d12;
+  --fg:#fff3e0;--muted:#b99a8c;
+  --accent:#ffc448;--accent2:#e8353b;
+  --border:rgba(255,196,72,.25);--border2:rgba(232,53,59,.18);
+  background:var(--bg);color:var(--fg);
+}
+body:not(.lab-mode) .hl{color:var(--accent);}
+
+.lab-mode{--accent-rgb:79,209,255;}
+/* 2. reactor button */
+#labToggle{display:flex;align-items:center;gap:.6rem;}
+#labToggle::before{content:'';width:22px;height:22px;flex:none;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 18%,#8fe6ff 30%,#12506f 45%,#c9f6ff 55% 64%,#1b2a3a 68%);animation:reactor 2s ease-in-out infinite;}
+@keyframes reactor{50%{box-shadow:0 0 14px 4px rgba(110,215,255,.75);}}
+#soundToggle{position:fixed;right:2rem;bottom:5.2rem;z-index:999;background:var(--bg2);color:var(--muted);border:1px solid var(--border);
+  border-radius:20px;padding:.3rem .8rem;font:.65rem 'Fira Code',monospace;cursor:pointer;}
+/* 3. target lock */
+.lock{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transform:scale(1.18);transition:.3s cubic-bezier(.2,1.6,.4,1);
+  --c:#4fd1ff;background:
+  linear-gradient(var(--c),var(--c)) left top/34px 3px,linear-gradient(var(--c),var(--c)) left top/3px 34px,
+  linear-gradient(var(--c),var(--c)) right top/34px 3px,linear-gradient(var(--c),var(--c)) right top/3px 34px,
+  linear-gradient(var(--c),var(--c)) left bottom/34px 3px,linear-gradient(var(--c),var(--c)) left bottom/3px 34px,
+  linear-gradient(var(--c),var(--c)) right bottom/34px 3px,linear-gradient(var(--c),var(--c)) right bottom/3px 34px;
+  background-repeat:no-repeat;}
+.lock::after{content:'TARGET LOCKED';position:absolute;right:14px;top:30px;font:.6rem 'Fira Code',monospace;letter-spacing:.15em;color:var(--c);}
+.lab-mode .bento-card:hover .lock,.lab-mode .bento-card:focus-visible .lock{opacity:1;transform:scale(.95);}
+/* 4. blueprint reveal (mouse devices only) */
+.bp-layer{display:none;}
+@media(hover:hover){
+  .lab-mode .bp-layer{display:block;position:absolute;inset:0;background-size:cover;background-position:center;filter:url(#blueprint);transition:opacity .7s;pointer-events:none;}
+  .bento-card:hover .bp-layer,.bento-card:focus-visible .bp-layer{opacity:0;}
 }
 </style>
 </head>
@@ -1090,6 +1143,10 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
   <h2>Who I <span class="hl">Am</span></h2>
   <p class="about-body" id="aboutContent">I'm a Mechanical Engineering co-op student at Memorial University, really into aerospace and the engineering behind aircraft that actually fly. I'm the Mechanical Team Lead at Valiant Aerotech, where our fire-surveillance quadcopter placed 3rd at AEAC 2026 and I'm now leading a quadplane VTOL and an octa-quadcopter for 2027. I hold a Transport Canada RPAS Advanced drone pilot licence, and my Kraken Robotics co-op gave me experience designing and validating hardware for marine environments. I work across CAD, FEA, CFD and hands-on prototyping. When I'm not immersed in engineering projects, you'll often find me playing musical instruments or getting lost in a great movie.</p>
   <div class="jarvis-terminal" id="jarvisTerminal" style="display:none;"></div>
+  <div class="facts">
+    <p><b>Education</b> B.Eng. (Co-op) Mechanical Engineering, Memorial University · expected May 2028</p>
+    <p><b>Certifications</b> RPAS Advanced Drone Pilot Licence · SolidWorks CSWA · WHMIS · Tech Stewardship Practice Program</p>
+  </div>
 </section>
 <div class="section-divider"></div>
 
@@ -1111,22 +1168,30 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
       <div class="bento-bg" style="background-image:url('assets/images/projects/firefighting-uav.jpg')"></div>
       <div class="bento-open-hint">↗</div>
       <div class="bento-content">
-        <span class="bento-num">Aerospace · 2027 · In Progress</span>
-        <div class="bento-title">Valiant Aerotech: Quadplane VTOL &amp; Octa-Quadcopter</div>
-        <div class="bento-tags"><span class="bento-tag">SolidWorks</span><span class="bento-tag">CFD &amp; FEA</span><span class="bento-tag">MATLAB</span></div>
+        <span class="bento-num">Aerospace · 2026 · 3rd Place</span>
+        <div class="bento-title">Fire-Surveillance Quadcopter</div>
+        <div class="bento-tags"><span class="bento-tag">SolidWorks</span><span class="bento-tag">Abaqus FEA</span><span class="bento-tag">MATLAB</span></div>
       </div>
     </div>
     <div class="bento-card slot-br" data-project="2">
-      <div class="bento-bg" style="background-image:url('assets/images/projects/motor-mount.jpg')"></div>
+      <div class="bento-bg" style="background-image:url('assets/images/projects/quadplane.jpg')"></div>
       <div class="bento-open-hint">↗</div>
       <div class="bento-content">
-        <span class="bento-num">Academic · Year 1</span>
-        <div class="bento-title">Emergency Motor Mount</div>
-        <div class="bento-tags"><span class="bento-tag">Onshape</span><span class="bento-tag">GD&amp;T</span><span class="bento-tag">Stress Analysis</span></div>
+        <span class="bento-num">Aerospace · 2027 · In Progress</span>
+        <div class="bento-title">Quadplane VTOL &amp; Octa-Quadcopter</div>
+        <div class="bento-tags"><span class="bento-tag">SolidWorks</span><span class="bento-tag">CFD &amp; FEA</span><span class="bento-tag">MATLAB</span></div>
       </div>
     </div>
   </div>
   <p style="font-family:'Fira Code',monospace;font-size:.72rem;color:var(--muted);margin-top:1rem;opacity:.5;text-align:right;">// click any card to expand</p>
+  <h3 class="sub-h">More builds</h3>
+  <div class="mini-grid">
+    <article class="mini-card"><span>2026</span><h4>Topology-Optimized Bracket</h4><p>Cut bracket mass 68% while preserving load paths, then tensile-tested prototypes to destruction to check the FEA failure prediction.</p><small>FEA · Topology Optimization</small></article>
+    <article class="mini-card"><span>2026</span><h4>Foldable Landing Gear</h4><p>Motor-driven folding gear with a 35 kg·cm servo. Simulated peak torque in Simscape and checked landing impact with FEA.</p><small>SolidWorks · MATLAB Simscape</small></article>
+    <article class="mini-card"><span>2026</span><h4>Tuned Mass Damper</h4><p>Simulated a damper that settles impulse vibration in a frame structure in under 4 seconds.</p><small>MATLAB · Vibrations</small></article>
+    <article class="mini-card"><span>2024</span><h4>Compressed Air Engine</h4><p>Machined a working oscillating engine on a manual lathe and mill, holding tight sliding fits.</p><small>Lathe · Mill · CAD</small></article>
+    <article class="mini-card"><span>2024</span><h4>Emergency Outboard Motor Mount</h4><p>Designed a detachable mount for small watercraft that installs quickly without tools, backed by stress analysis, GD&amp;T drawings and a full BOM.</p><small>SolidWorks · GD&amp;T · Stress Analysis</small></article>
+  </div>
 </section>
 
 <!-- PROJECT MODAL -->
@@ -1210,6 +1275,8 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
          Rendered instead of .jarvis-skill-inner on ≤600px.
          JS populates .jm-strip (pills) and .jm-cards (skill cards).
     ════════════════════════════════════════════ -->
+    <p class="also">Also: ASME Y14.5 GD&amp;T · tolerance stack-up · DFMA · SolidWorks PDM · ECOs &amp; BOMs · manual lathe and mill · SLA/SLS · carbon fibre composites · waterjet · Excel VBA · NetSuite ERP · CoLab</p>
+
     <div class="jarvis-mobile-view" id="jarvisMobileView">
 
       <!-- horizontal category pill strip -->
@@ -1271,10 +1338,10 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
         <p class="bp-drw-company">Kraken Robotics</p>
         <p class="bp-drw-role">Mechanical Engineering Student - Co-op <span class="bp-badge">4 MONTHS</span></p>
         <ul class="bp-list">
-          <li>Verified structural and thermal integrity of marine-deployed hardware by calculating bolt preload and thread engagement for KATFISH ROTV joints and running Ansys FEA and thermal simulations on MINSAS pressure vessels under marine loads.</li>
-          <li>Released production-ready ECOs for SeaPower subsea battery modules through SolidWorks PDM by executing drawing reviews with supervisory redlines and ASME Y14.5 GD&amp;T.</li>
-          <li>Engineered a 19-inch rack-mounted SAS test bench in SolidWorks, integrating power and debugging subsystems into a complete production drawing package.</li>
-          <li>Eliminated component collisions before fabrication by resolving spatial assembly conflicts in third-party CSAS sonar hardware through CAD revisions and vendor redlines.</li>
+          <li>Verified structural and thermal margins on KATFISH ROTV joints and CSAS and MINSAS pressure vessels using Ansys FEA, thermal simulation and bolt preload calculations, with results driving drawing revisions.</li>
+          <li>Produced 10+ drawings a month, including the full production package and BOM for a 19-inch rack SAS test bench designed from concept.</li>
+          <li>Released 10+ Engineering Change Orders for SeaPower subsea battery modules through SolidWorks PDM and prepared purchase orders.</li>
+          <li>Resolved CSAS sonar assembly issues with vendors before fabrication, cutting lead time by 2 weeks.</li>
         </ul>
       </div>
       <div class="bp-titleblock">
@@ -1303,12 +1370,10 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
         <p class="bp-drw-company">Student Design Hub</p>
         <p class="bp-drw-role">Innovation &amp; Prototyping Co-op <span class="bp-badge">4 MONTHS</span></p>
         <ul class="bp-list">
-          <li>Led design reviews for 15+ teams, flagging manufacturability, tolerance, and structural risks before fabrication.</li>
-          <li>Produced GD&T drawings and CAM-ready models for CNC, composites, and additive manufacturing.</li>
-          <li>Conducted Root Cause Analysis (RCA) on prototypes to resolve defects and prevent recurrence in production.</li>
-          <li>Standardized the design-to-manufacturing workflow using CoLab to cut turnaround time.</li>
-          <li>Coordinated fabrication schedules for 600+ members to meet competition and sponsor deadlines.</li>
-          <li>Organized student design showcases and sponsor outreach events that helped secure $350K+ in funding.</li>
+          <li>Supported prototyping for 15+ student teams on CNC, 3D printers, vacuum formers and laser cutters.</li>
+          <li>Maintained and repaired shop equipment, raising uptime by 25%, and prepared purchase orders.</li>
+          <li>Prevented non-conforming parts and rework through GD&amp;T and tolerance stack-up reviews for 6 design teams.</li>
+          <li>Ran trainings, showcases and STEM outreach reaching 60+ high school students, and contributed to team funding proposals.</li>
         </ul>
       </div>
       <div class="bp-titleblock">
@@ -1337,10 +1402,9 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
         <p class="bp-drw-company">The Commons</p>
         <p class="bp-drw-role">Engineering Co-op Student <span class="bp-badge">4 MONTHS</span></p>
         <ul class="bp-list">
-          <li>Calibrated and maintained 3D printers and electronics stations to support high-volume student prototyping.</li>
-          <li>Delivered CAD, FDM, and Arduino workshops to 35+ students in rapid prototyping and design for manufacturing.</li>
-          <li>Reengineered pricing models and workflows to improve cost recovery accuracy and administrative efficiency.</li>
-          <li>Implemented preventative maintenance and failure diagnostics to increase equipment uptime.</li>
+          <li>Kept 5 3D printers running through diagnostics, repairs, calibration and maintenance records.</li>
+          <li>Rebuilt pricing models and workflows, moving the non-profit Commons from a negative margin to break-even.</li>
+          <li>Taught CAD, 3D printing and Arduino workshops to 35+ students.</li>
         </ul>
       </div>
       <div class="bp-titleblock">
@@ -1382,6 +1446,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
     </div>
   </div>
 
+  <p class="also">Also: Computing Support Personnel, QE II Library (May 2025 – present) · HMR Clerk &amp; Evening Shift Supervisor, Dominion (June 2023 – present)</p>
 </section>
 <div class="section-divider"></div>
 
@@ -1391,7 +1456,7 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
   <p class="contact-headline">Let's Build<br><span>Something Cool</span></p>
   <p>I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll do my best to get back to you.</p>
   <div class="contact-links">
-    <a href="https://mail.google.com/mail/?view=cm&to=aamahin@mun.ca" target="_blank" class="contact-link">
+    <a href="mailto:aamahin@mun.ca" class="contact-link">
       <img src="assets/images/logos/logo-email.png" alt="Email" class="contact-logo">Email Me
     </a>
     <a href="https://www.linkedin.com/in/aamahin" target="_blank" class="contact-link">
@@ -1404,14 +1469,14 @@ h1{font-family:'Chakra Petch',sans-serif;font-size:clamp(3.2rem,7.5vw,5.8rem);fo
 </section>
 
 </main>
-<footer class="footer-line">built by alif ayman mahin · 2026</footer>
+<footer class="footer-line">built by alif ayman mahin · <span id="yr">2026</span></footer>
 
 <script>
 /* ───────────────── DATA ───────────────── */
 const PROJECTS = [
-  {num:'Robotics',title:"Sidus Robotics: Mars Rover",desc:"Part of Memorial University's first Mars rover team competing at the Canadian International Rover Challenge (CIRC). Working on the robotic arm and suspension, reduced arm mass by 15% using Abaqus FEA, designed rocker-bogie suspension capable of traversing 15cm obstacles, and CNC-machined linkages and housings for subsystem validation.",tags:['SolidWorks','Abaqus FEA','3D Printing','Robotic Arm'],imgs:['assets/images/projects/mars-rover.jpg','assets/images/projects/mars-rover-2.jpg','assets/images/projects/mars-rover-3.jpg'],link:'https://sidusrobotics.ca/',linkLabel:'View Team Site →'},
-  {num:'Aerospace · 2027 · In Progress',title:'Valiant Aerotech: Quadplane VTOL & Octa-Quadcopter',desc:'Mechanical Team Lead for Valiant\'s 2027 platforms: a 3D-printed quadplane VTOL for autonomous herd tracking, targeting 60+ minute flight time, and an octa-quadcopter with a collection manipulator for sample collection. Optimizing aerodynamic efficiency with SolidWorks Flow Simulation (CFD), validating structure with FEA, and simulating the manipulator in MATLAB. Using 3D printing with composites and SLS where needed.',tags:['SolidWorks','Flow Simulation (CFD)','FEA','MATLAB'],imgs:['assets/images/projects/firefighting-uav.jpg','assets/images/projects/firefighting-uav-2.jpg','assets/images/projects/firefighting-uav-3.jpg'],link:'https://www.linkedin.com/company/valiant-aerotech/',linkLabel:'Learn More →'},
-  {num:'Academic · Year 1',title:'Emergency Outboard Motor Mount',desc:"First-year CAD design project. Conceived and modelled a detachable emergency motor mount for a small watercraft. Applied basic fastening theory, stress analysis, and produced GD&T part drawings with a full BOM.",tags:['Onshape','GD&T','Stress Analysis'],imgs:['assets/images/projects/motor-mount.jpg'],link:'',linkLabel:''},
+  {num:'Robotics',title:"Sidus Robotics: Mars Rover",desc:"Suspension and manipulator work for a Canadian International Rover Challenge rover. Cut manipulator arm mass 15% through gearbox and motor reduction design and Abaqus FEA, helping keep the rover under its 50 kg limit. Refined a rocker-bogie suspension over 4+ iterations (SLS nylon, aluminum, waterjet) for 15 cm obstacle traversal.",tags:['SolidWorks','Abaqus FEA','3D Printing','Robotic Arm'],imgs:['assets/images/projects/mars-rover.jpg','assets/images/projects/mars-rover-2.jpg'],link:'https://sidusrobotics.ca/',linkLabel:'View Team Site →'},
+  {num:'Aerospace · 2026 · 3rd Place',title:'Fire-Surveillance Quadcopter',desc:"Led Valiant Aerotech's 30-person team to 3rd place overall at the AEAC UAS Competition 2026. Sub-4.5 kg quadcopter with 25-minute flight time, 4:1 thrust-to-weight and a 1.5 kg payload including a fire-suppression mechanism. Carbon fibre arms, CNC-machined and 3D-printed parts built in-house.",tags:['SolidWorks','Abaqus FEA','MATLAB','Composites'],imgs:['assets/images/projects/firefighting-uav.jpg','assets/images/projects/firefighting-uav-2.jpg'],link:'https://www.linkedin.com/company/valiant-aerotech/',linkLabel:'Learn More →'},
+  {num:'Aerospace · 2027 · In Progress',title:'Quadplane VTOL & Octa-Quadcopter',desc:'A 3D-printed quadplane VTOL with 60+ minutes of expected endurance in simulation, and an octa-quadcopter with a sample-collection manipulator. Work includes SolidWorks Flow Simulation, composite layups, SLS manufacturing, MATLAB kinematics and FEA.',tags:['SolidWorks','Flow Simulation (CFD)','FEA','MATLAB'],imgs:['assets/images/projects/quadplane.jpg','assets/images/projects/quadplane-2.jpg'],link:'https://www.linkedin.com/company/valiant-aerotech/',linkLabel:'Learn More →'},
 ];
 
 const ENG_CATS = {
@@ -1423,7 +1488,7 @@ const ENG_CATS = {
     ]},
   analysis:    {label:'Analysis & Sim',   node:'SIM', color:'#64ffda',
     skills:[
-      {key:'ansys',  name:'ANSYS Fluent',type:'CFD File .cas',  desc:'CFD simulations for fluid flow and heat transfer analysis.',img:'assets/images/skills/ansys.png'},
+      {key:'ansys',  name:'Ansys Mechanical',type:'FEA File .mechdat',  desc:'Structural and thermal simulation of hardware.',img:'assets/images/skills/ansys.png'},
       {key:'abaqus', name:'Abaqus',      type:'FEA Input .inp', desc:'Finite Element Analysis for stress, strain, and material performance.',img:'assets/images/skills/abaqus.png'},
       {key:'matlab', name:'MATLAB',      type:'Script .m',      desc:'Data analysis, numerical modeling, and engineering automation.',img:'assets/images/skills/matlab.png'},
     ]},
@@ -1472,7 +1537,7 @@ document.addEventListener('mousemove', e => {
 (function loop(){
   if(document.body.classList.contains('lab-mode')){
     ctx.clearRect(0,0,CW,CH);
-    ctx.strokeStyle='rgba(0,255,238,0.25)'; ctx.lineWidth=1;
+    ctx.strokeStyle='rgba(79,209,255,0.25)'; ctx.lineWidth=1;
     for(let x=0;x<=CW;x+=50) for(let y=0;y<=CH;y+=50){
       let ox=0,oy=0;
       ripples.forEach(r=>{const dx=x-r.x,dy=y-r.y,d=Math.sqrt(dx*dx+dy*dy);if(d<1)return;const w=Math.sin(d/20-r.r*.03)*(12/(1+d*.012));const n=Math.min(Math.abs(w),8)*(w>=0?1:-1);ox+=(dx/d)*n;oy+=(dy/d)*n;});
@@ -1541,19 +1606,22 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
     // preload images
     p.imgs.forEach(src => { const i = new Image(); i.src = src; });
     setInterval(() => {
+      if(card.matches(':hover')) return;
       ci = (ci + 1) % p.imgs.length;
       // crossfade: fade out, swap, fade in
       bg.style.transition = 'opacity .8s ease, transform .6s cubic-bezier(.25,.8,.25,1)';
       bg.style.opacity = '0';
       setTimeout(() => {
+        if(card.matches(':hover')){ci=(ci+p.imgs.length-1)%p.imgs.length;bg.style.opacity='';return;}
         bg.style.backgroundImage = "url('" + p.imgs[ci] + "')";
+        const bp=card.querySelector('.bp-layer'); if(bp) bp.style.backgroundImage=bg.style.backgroundImage;
         bg.style.opacity = card.classList.contains('featured') ? '0.7' : '0.55';
       }, 800);
     }, 4000);
   });
 
   function rotateBento(){
-    if(!rotating) return;
+    if(!rotating || grid.matches(':hover')) return;
     const next = (currentFeatured + 1) % cards.length;
     currentFeatured = next;
     cards.forEach((card, i) => {
@@ -1604,7 +1672,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
     // map tag names to CATS category index for navigation
     const TAG_CAT = {
       'SolidWorks':0,'Fusion 360':0,'Autodesk Fusion 360':0,'Inventor':0,'Onshape':0,'GD&T':0,'DFM/DFA':0,
-      'Abaqus FEA':1,'Abaqus':1,'ANSYS Fluent':1,'MATLAB':1,'Stress Analysis':1,
+      'Abaqus FEA':1,'FEA':1,'Flow Simulation (CFD)':1,'Abaqus':1,'Ansys Mechanical':1,'MATLAB':1,'Stress Analysis':1,
       'CNC Machining':2,'3D Printing':2,'Composites':2,'Carbon Fibre':2,
       'Arduino':3,
     };
@@ -1642,7 +1710,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
 /* ── inject JARVIS HUD elements into every bento card ── */
 (function(){
   const HUD_LABELS = ['PROJECT :: 001','PROJECT :: 002','PROJECT :: 003'];
-  const STATUS     = ['SYS · ONLINE','SYS · ONLINE','ACCESS · PENDING'];
+  const STATUS     = ['SYS · ONLINE','SYS · ONLINE','SYS · ONLINE'];
   document.querySelectorAll('.bento-card').forEach((card,i)=>{
     const idx = +card.dataset.project;
     // corner brackets
@@ -1673,7 +1741,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
      ]},
     {id:'analysis',   label:'Analysis & Sim',    icon:'📊', color:'#64ffda',
      skills:[
-      {name:'ANSYS Fluent',logo:{url:'assets/images/software/sw-ansys.png'},type:'.cas',desc:'CFD simulations for fluid flow and heat transfer analysis.',            img:'assets/images/skills/ansys.png'},
+      {name:'Ansys Mechanical',logo:{url:'assets/images/software/sw-ansys.png'},type:'.mechdat',desc:'Structural and thermal simulation of hardware.',            img:'assets/images/skills/ansys.png'},
       {name:'Abaqus',      logo:{url:'assets/images/software/sw-abaqus.png'},type:'.inp',desc:'Finite Element Analysis for stress, strain, and material performance.',  img:'assets/images/skills/abaqus.png'},
       {name:'MATLAB',      logo:{url:'assets/images/software/sw-matlab.png'},type:'.m',  desc:'Data analysis, numerical modeling, and engineering automation.',         img:'assets/images/skills/matlab.png'},
      ]},
@@ -1755,11 +1823,13 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
   /* ══════════════════════════════════════════════════
      DRAW — no shadowBlur anywhere; glow = layered strokes
   ══════════════════════════════════════════════════ */
-  function draw(){
+  const RG=i=>i%2?'#ffc448':'#e8353b';
+
+  function drawClassic(){
     ctx.clearRect(0,0,W,H);
 
     const glowCat = activeCat>=0?activeCat:hoveredCat;
-    const glowCol = glowCat>=0?CATS[glowCat].color:'#64ffda';
+    const glowCol = glowCat>=0?RG(glowCat):'#ffc448';
     const breathe = 0.5+0.5*Math.sin(pulseT);
 
     /* ── 1. Whole-reactor category tint ── */
@@ -1767,7 +1837,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
       ctx.save();
       ctx.globalCompositeOperation='screen';
       ctx.globalAlpha=0.10+0.06*breathe;
-      ctx.fillStyle=CATS[glowCat].color;
+      ctx.fillStyle=RG(glowCat);
       ctx.beginPath();ctx.arc(CX,CY,R_OVLY_OUTER,0,Math.PI*2);ctx.fill();
       ctx.restore();
     }
@@ -1792,7 +1862,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
 
     /* ── 3. Segment coloured overlays ── */
     CATS.forEach((cat,i)=>{
-      const exp=sliceExpand[i];
+      const exp=sliceExpand[i], col=RG(i);
       if(activeCat!==i&&hoveredCat!==i&&exp<0.01)return;
       const R_OUT_I=R_OVLY_OUTER+exp*8;
       const as=rotation+i*SLICE-SLICE/2, ae=as+SLICE;
@@ -1805,7 +1875,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
       ctx.arc(CX,CY,R_OUT_I,as,ae);
       ctx.arc(CX,CY,R_OVLY_INNER,ae,as,true);
       ctx.closePath();
-      ctx.fillStyle=hexAlpha(cat.color,isA?0.50+0.15*breathe:0.28*exp);
+      ctx.fillStyle=hexAlpha(RG(i),isA?0.50+0.15*breathe:0.28*exp);
       ctx.fill();
       ctx.restore();
 
@@ -1813,7 +1883,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
       if(isA){
         [6,3,1].forEach((w,i)=>{
           ctx.save();
-          ctx.strokeStyle=hexAlpha(cat.color,[0.08,0.18,0.55][i]*(0.65+0.25*breathe));
+          ctx.strokeStyle=hexAlpha(col,[0.08,0.18,0.55][i]*(0.65+0.25*breathe));
           ctx.lineWidth=w;
           ctx.beginPath();ctx.arc(CX,CY,R_OUT_I+3,as+0.04,ae-0.04);ctx.stroke();
           ctx.restore();
@@ -1822,7 +1892,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
 
       /* divider lines */
       ctx.save();
-      ctx.strokeStyle=hexAlpha(cat.color,isA?0.22:0.08*exp);
+      ctx.strokeStyle=hexAlpha(RG(i),isA?0.22:0.08*exp);
       ctx.lineWidth=1;
       ctx.beginPath();
       ctx.moveTo(CX+Math.cos(as)*R_OVLY_INNER,CY+Math.sin(as)*R_OVLY_INNER);
@@ -1848,7 +1918,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
 
       if(show){
         ctx.font=isA?'bold 9px Fira Code,monospace':'8px Fira Code,monospace';
-        ctx.fillStyle=isA?cat.color:(isH?'#e6f1ff':'rgba(180,200,220,0.85)');
+        ctx.fillStyle=isA?RG(i):(isH?'#e6f1ff':'rgba(180,200,220,0.85)');
         ctx.globalAlpha=isA?1:(isH?0.95:0.80*exp);
         ctx.textBaseline='top';
         ctx.fillText(cat.label.toUpperCase(), ix, iy+4);
@@ -1869,7 +1939,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
       ctx.textBaseline='middle';
       ctx.shadowColor='rgba(0,0,0,0.95)';
       ctx.shadowBlur=6;
-      ctx.fillStyle=CATS[activeCat].color;
+      ctx.fillStyle=RG(activeCat);
       ctx.globalAlpha=1;
       ctx.fillText(label, CX, CY-lineH/2);
 
@@ -1883,7 +1953,7 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
       ctx.textBaseline='middle';
       ctx.shadowColor='rgba(0,0,0,0.95)';
       ctx.shadowBlur=6;
-      ctx.fillStyle='rgba(100,255,218,0.95)';
+      ctx.fillStyle='rgba(255,196,72,0.95)';
       ctx.globalAlpha=1;
       ctx.fillText('SKILLS', CX, CY);
     }
@@ -1903,6 +1973,83 @@ document.querySelectorAll('.bp-tab').forEach(tab => {
       ctx.closePath();ctx.fill();
       ctx.restore();
     });
+  }
+
+  /* ── ARC REACTOR: one cyan-white palette, coils are the categories ── */
+  function disc(r,fill){ctx.beginPath();ctx.arc(CX,CY,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();}
+  function ring(r,w,col){ctx.beginPath();ctx.arc(CX,CY,r,0,Math.PI*2);ctx.lineWidth=w;ctx.strokeStyle=col;ctx.stroke();}
+  function sector(r0,r1,a0,a1){ctx.beginPath();ctx.arc(CX,CY,r1,a0,a1);ctx.arc(CX,CY,r0,a1,a0,true);ctx.closePath();}
+  function radial(r0,r1,stops){const g=ctx.createRadialGradient(CX,CY,r0,CX,CY,r1);stops.forEach(([o,c])=>g.addColorStop(o,c));return g;}
+
+  function drawArc(){
+    ctx.clearRect(0,0,W,H);
+    const breathe=0.5+0.5*Math.sin(pulseT);
+
+    /* metal housing */
+    disc(214,radial(100,214,[[0,'#06121f'],[0.85,'#101c2b'],[0.93,'#5d6e80'],[0.96,'#232f3d'],[1,'#0a111b']]));
+    ring(196,2,'#02070d');
+    for(let i=0;i<60;i++){const t=rotation*0.3+i*Math.PI/30;sector(199,207,t,t+0.035);ctx.fillStyle='rgba(150,190,215,.28)';ctx.fill();}
+
+    /* light spilling between the coils */
+    disc(192,radial(70,192,[[0,`rgba(160,235,255,${0.55+0.15*breathe})`],[0.55,'rgba(40,170,230,.28)'],[1,'rgba(20,90,150,.05)']]));
+
+    /* coils */
+    CATS.forEach((cat,i)=>{
+      const e=sliceExpand[i], on=activeCat===i;
+      const mid=rotation+i*SLICE, a0=mid-SLICE/2+0.07, a1=mid+SLICE/2-0.07;
+      const r0=R_INNER-10, r1=182+e*7;
+      sector(r0,r1,a0,a1);
+      ctx.fillStyle=on?radial(r0,r1,[[0,'#ffffff'],[0.5,'#bdf3ff'],[1,'#4fc8f0']])
+                      :radial(r0,r1,[[0,'#1d4a66'],[0.5,`rgba(36,${100+e*70|0},${140+e*70|0},1)`],[1,'#0e2c42']]);
+      ctx.fill();
+      ctx.lineWidth=2; ctx.strokeStyle=on?'#ffffff':'rgba(130,225,255,.7)'; ctx.stroke();
+      /* copper windings at both ends of each coil */
+      for(let k=0;k<5;k++){
+        [a0+0.03+k*0.035, a1-0.03-k*0.035].forEach(t=>{
+          ctx.beginPath();
+          ctx.moveTo(CX+Math.cos(t)*(r0+3),CY+Math.sin(t)*(r0+3));
+          ctx.lineTo(CX+Math.cos(t)*(r1-3),CY+Math.sin(t)*(r1-3));
+          ctx.lineWidth=2.5; ctx.strokeStyle='rgba(214,140,80,.9)'; ctx.stroke();
+        });
+      }
+      /* label, always upright */
+      const x=CX+Math.cos(mid)*152, y=CY+Math.sin(mid)*152;
+      const words=cat.label.toUpperCase().replace(' & ',' &|').replace(/ (?!&)/g,'|').split('|');
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.font='bold 10px Chakra Petch,sans-serif';
+      ctx.fillStyle=on?'#032235':'#eafaff';
+      words.forEach((t,k)=>ctx.fillText(t,x,y+(k-(words.length-1)/2)*12));
+    });
+
+    /* inner ring and glowing core */
+    ring(104,7,'#1b2a3a');
+    ring(92,16,`rgba(90,210,255,${0.16+0.10*breathe})`);
+    ring(92,6,'#c9f6ff');
+    ring(92,2,'#ffffff');
+    for(let i=0;i<12;i++){const t=-rotation+i*Math.PI/6;sector(83,101,t,t+0.09);ctx.fillStyle='#0b1824';ctx.fill();}
+    disc(76,radial(0,76,[[0,'#2f86ad'],[0.6,'#14506f'],[0.88,'#5fd0f5'],[1,'#e8fcff']]));
+
+    /* core text */
+    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#ffffff';
+    if(activeCat>=0){
+      const words=CATS[activeCat].label.toUpperCase().split(' ');
+      ctx.font='bold 13px Chakra Petch,sans-serif';
+      words.forEach((t,k)=>ctx.fillText(t,CX,CY-8+(k-(words.length-1)/2)*15));
+      ctx.font='10px Fira Code,monospace';
+      ctx.fillText(CATS[activeCat].skills.length+' SKILLS',CX,CY+30);
+    } else {
+      ctx.font='bold 16px Chakra Petch,sans-serif';
+      ctx.fillText('SKILLS',CX,CY);
+    }
+
+    /* pointer */
+    ctx.beginPath();ctx.moveTo(CX,30);ctx.lineTo(CX-8,14);ctx.lineTo(CX+8,14);ctx.closePath();
+    ctx.fillStyle='#e8fcff';ctx.fill();
+  }
+
+  /* normal mode = classic wheel, JARVIS mode = arc reactor */
+  function draw(){
+    (document.querySelector('.lab-mode') ? drawArc : drawClassic)();
   }
 
   /* ── smooth rotation + spring loop (delta-time based) ── */
@@ -2323,7 +2470,6 @@ function shutdownJarvis(){
 ══════════════════════════════════════════════ */
 const MISSION_ENTRIES = [
   {ts:'2026.05',tag:'MISSION', text:'AEAC 2026 — Valiant Aerotech fire-surveillance UAV, 3rd place'},
-  {ts:'2026.08',tag:'MISSION', text:'CIRC 2026 — Sidus Robotics Mars Rover'},
   {ts:'2027',tag:'MISSION', text:'Valiant Aerotech — quadplane VTOL and octa-quadcopter development'},
   {ts:'2028.05',tag:'TARGET',  text:'Graduation — B.Eng Mechanical Engineering, Memorial University'},
 ];
@@ -2355,6 +2501,46 @@ function showMissionLog(){
     }, i*90);
   });
 }
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+document.querySelectorAll('.bento-card').forEach(c=>{c.tabIndex=0;c.setAttribute('role','button');
+  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click();}});});
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="blueprint" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/>
+    <feColorMatrix type="matrix" values="1.6 0 0 0 0.03  2.4 0 0 0 0.12  3 0 0 0 0.27  0 0 0 1 0"/>
+  </filter>
+</svg>
+<script>
+(function(){
+  /* 3 + 4: lock brackets and blueprint layer on each project card */
+  document.querySelectorAll('.bento-card').forEach(card=>{
+    const bg=card.querySelector('.bento-bg');
+    if(bg&&bg.style.backgroundImage.includes('url(')){
+      const bp=document.createElement('div');bp.className='bp-layer';bp.style.backgroundImage=bg.style.backgroundImage;bg.after(bp);
+    }
+    const l=document.createElement('span');l.className='lock';card.appendChild(l);
+  });
+  /* 5: power-up tone, off until the visitor turns it on */
+  let sound=false,ac;
+  try{sound=localStorage.getItem('jarvisSound')==='1';}catch(e){}
+  const sb=document.createElement('button');sb.type='button';sb.id='soundToggle';
+  const label=()=>{sb.textContent='Sound: '+(sound?'on':'off');sb.setAttribute('aria-pressed',sound);};
+  label();document.body.appendChild(sb);
+  sb.onclick=()=>{sound=!sound;label();try{localStorage.setItem('jarvisSound',sound?'1':'0');}catch(e){}};
+  function powerUp(){
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();
+    o.type='sine';o.frequency.setValueAtTime(110,t);o.frequency.exponentialRampToValueAtTime(880,t+.9);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);
+    o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.25);
+  }
+  document.getElementById('labToggle').addEventListener('click',()=>{
+    if(sound&&!document.body.classList.contains('lab-mode'))powerUp();
+  },true);
+})();
 </script>
 </body>
 </html>
